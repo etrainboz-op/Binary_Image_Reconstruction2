@@ -32,7 +32,7 @@ import sys
 from skeleton import compute_skeleton, reconstruct_from_skeleton
 from metrics import evaluate
 from baseline_audit import make_example_image_one, make_example_image_two, make_image_ellipse, make_image_two_objects
-from sa2 import compute_label_bounds, build_neighbour_map, temperature, C_schedule, g_skeletal, compute_energy, compute_projections, projection_vector
+from sa import compute_label_bounds, build_neighbour_map, temperature, C_schedule, g_skeletal, compute_energy, compute_projections, projection_vector
 # ---------------------------------------------------------------------------
 # Config
 # ---------------------------------------------------------------------------

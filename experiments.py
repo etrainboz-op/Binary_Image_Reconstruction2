@@ -4,9 +4,9 @@ import csv
 import time
 import sys
 
-from sa2 import projection_vector, run_SA
+from sa import projection_vector, run_SA
 from metrics import evaluate
-from baseline_audit2 import (
+from baseline_audit import (
     make_image_ellipse,
     make_image_two_objects,
     make_example_image_one,

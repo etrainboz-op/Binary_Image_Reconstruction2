@@ -74,22 +74,56 @@ Compares results to Tables 1–2 of the paper.
 python3 baseline_audit.py
 ```
 
-Output: `baseline_results.csv`
-
-### 3. Generate figures
+or
 
 ```bash
-# Bar charts of E and RME (reads CSV files)
-python3 plots.py
+python3 experiments.py --baseline
+```
 
-# Side-by-side visual reconstructions (original vs each method)
-python3 plots.py --visuals
+Output: `baseline_results.csv`
+
+### 3. Run noise and projection experiments
+
+Run Gaussian, Poisson, or one projection experiments based on system arguments.
+
+```bash
+python3 experiments.py --gaussian
+```
+
+Output: `gaussian_results.csv`
+
+```bash
+python3 experiments.py --poisson
+```
+
+Output: `poisson_results.csv`
+
+```bash
+python3 experiments.py --onepro
+```
+
+Output: `oneprojection_results.csv`
+
+### 4. Generate figures
+
+```bash
+# All RME results for each variation of each image (reads CSV files)
+python3 plots.py --all
 
 # Image + projections + skeleton diagnostic figure
 python3 plots.py --diagnostic
 
-# SA convergence sequence (watch reconstruction improve step by step)
+# SA convergence sequence for baseline (watch reconstruction improve step by step)
 python3 plots.py --sequence
+
+# SA convergence sequence for Gaussian noise
+python3 plots.py --gausseq
+
+# SA convergence sequence for Poisson noise
+python3 plots.py --poisseq
+
+# SA convergence sequence for one projection
+python3 plots.py --oneseq
 ```
 
 All figures are saved to the `figures/` folder.
@@ -173,26 +207,6 @@ Cooling schedule: $T(t) = T_0 \cdot (T_s/T_0)^{t/M}$
 |------------|-----------|---------------|
 | Gaussian | $\sigma$ | 1, 2, 5, 10, 20 |
 | Poisson | $\lambda$ | 0.1, 0.5, 1, 2, 5 (lower = noisier) |
-
----
-
-## Sprint timeline
-
-| Dates | Task |
-|-------|------|
-| Apr 2–3 | Baseline audit, noise injection code |
-| Apr 5–6 | Gaussian noise experiments |
-| Apr 7–9 | Poisson noise experiments |
-| Apr 9 | One-projection noisy experiments |
-| Apr 10 | Parameter sensitivity (dead-zone δ sweep) |
-| Apr 11 | Final figures and result tables |
-| Apr 12 | Results summary write-up |
-| Apr 13–14 | Code cleanup, send to mentor for review |
-| **Apr 15** | **All results complete** |
-| Apr 16 | Make TechXpo poster |
-| **Apr 17** | **Submit poster for printing** |
-| Apr 22 | Poster set-up at HPER (3:30–6:00 pm) |
-| **Apr 23** | **TechXpo presentation, 1:00–5:30 pm** |
 
 ---
 

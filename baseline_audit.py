@@ -14,7 +14,7 @@ import time
 from skimage.draw import ellipse, polygon
 
 from skeleton import verify_skeleton
-from sa2 import projection_vector, run_SA
+from sa import projection_vector, run_SA
 from metrics import evaluate
 
 
